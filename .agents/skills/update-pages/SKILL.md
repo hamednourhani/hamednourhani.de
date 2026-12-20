@@ -13,6 +13,7 @@ Guide for creating and updating pages in this Hugo + PaperMod site.
 - **Diagrams:** Use fenced `mermaid` code blocks directly in Markdown; `layouts/_default/_markup/render-codeblock-mermaid.html` handles rendering.
 - **No dummy content:** Only create or update pages explicitly requested. Keep `content/cv.md` and `content/daily/` free of placeholder entries.
 - **Theme overrides:** Never edit `themes/PaperMod/` directly. Place any custom overrides in `layouts/` or `assets/css/extended/`.
+- **Pre-push security & hygiene check:** Review every changed file and content before pushing to ensure no credentials, secrets, confidential information, or local development-only files/content are included.
 
 ## Instructions
 
@@ -34,4 +35,5 @@ Guide for creating and updating pages in this Hugo + PaperMod site.
 
 ### Publishing
 
-Commit and push changes to `main`. `.github/workflows/hugo.yaml` automatically builds and deploys to GitHub Pages.
+1. Inspect `git status` and `git diff` to verify no credentials, secrets, confidential data, or local development-only files/content are staged.
+2. Commit and push changes to `main`. `.github/workflows/hugo.yaml` automatically builds and deploys to GitHub Pages.
