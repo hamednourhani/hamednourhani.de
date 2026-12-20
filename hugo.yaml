@@ -1,0 +1,59 @@
+baseURL: "https://hamednourhani.de/"
+languageCode: "en-us"
+title: "Hamed Nourhani"
+theme: "PaperMod"
+
+pagination:
+  pagerSize: 20
+
+taxonomies:
+  tag: "tags"
+
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+
+params:
+  description: "Personal engineering log and daily notes."
+  defaultTheme: "auto"
+  mainSections:
+    - "daily"
+
+  ShowReadingTime: true
+  ShowPostNavLinks: true
+  ShowCodeCopyButtons: true
+  ShowBreadCrumbs: true
+  ShowToc: false
+
+  homeInfoParams:
+    Title: "Hamed Nourhani"
+    Content: "Engineering log & daily notes on software, systems, and things I'm reading or building."
+
+  socialIcons:
+    - name: "github"
+      url: "https://github.com/hamednourhani"
+
+menu:
+  main:
+    - identifier: "daily"
+      name: "Daily"
+      url: "/daily/"
+      weight: 10
+    - identifier: "tags"
+      name: "Tags"
+      url: "/tags/"
+      weight: 20
+    - identifier: "archives"
+      name: "Archives"
+      url: "/archives/"
+      weight: 30
+    - identifier: "search"
+      name: "Search"
+      url: "/search/"
+      weight: 40
+    - identifier: "cv"
+      name: "CV"
+      url: "/cv/"
+      weight: 50
