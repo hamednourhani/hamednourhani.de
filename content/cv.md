@@ -6,6 +6,8 @@ ShowBreadCrumbs: false
 ShowToc: false
 ---
 
+<p><small>Based in Germany · <a href="/cv.pdf" download>Download PDF</a></small></p>
+
 I'm Hamed Nourhani, a Staff Software Engineer with 10+ years of experience building and operating high-throughput distributed systems at global scale (1M+ daily deliveries across 70+ countries). I specialize in fault-isolation architecture, real-time state synchronization, and conflict resolution for Tier-1 services - owning critical initiatives end-to-end from design to safe rollouts and 24/7 operations. Throughout my career, I've taken on everything from everyday maintenance to cross-tribe initiatives alongside great engineers, leaders, and stakeholders, treating each challenge as a chance to understand the constraints deeply and deliver pragmatic solutions - distilling lessons from every launch and incident post-mortem into more resilient systems, stronger governance, and practical mentorship.
 
 ---
