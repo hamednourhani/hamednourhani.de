@@ -23,6 +23,7 @@ markup:
 params:
   description: "Personal engineering log and daily notes."
   defaultTheme: "auto"
+  comments: true
   mainSections:
     - "daily"
 

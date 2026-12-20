@@ -4,6 +4,7 @@ ShowReadingTime: false
 ShowPostNavLinks: false
 ShowBreadCrumbs: false
 ShowToc: false
+comments: false
 ---
 
 <p><small>Based in Germany · <a href="/cv.pdf" download>Download PDF</a></small></p>

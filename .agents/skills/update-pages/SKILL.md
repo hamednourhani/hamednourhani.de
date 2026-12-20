@@ -12,6 +12,7 @@ Guide for creating and updating pages in this Hugo + PaperMod site.
 - **Page bundles for media:** When a note includes local images or video clips, use a page bundle (`content/daily/YYYY/MM/DD-short-slug/index.md` + media files) and reference them with relative paths (`![alt](image.png)`).
 - **Diagrams:** Use fenced `mermaid` code blocks directly in Markdown; `layouts/_default/_markup/render-codeblock-mermaid.html` handles rendering.
 - **No dummy content:** Only create or update pages explicitly requested. Keep `content/cv.md` and `content/daily/` free of placeholder entries.
+- **Comments:** Giscus comments are enabled globally (`params.comments: true` in `hugo.yaml`) for daily posts. Any new static or non-post page (like `content/cv.md`, `content/archives.md`, `content/search.md`) must set `comments: false` in its frontmatter.
 - **Theme overrides:** Never edit `themes/PaperMod/` directly. Place any custom overrides in `layouts/` or `assets/css/extended/`.
 - **Pre-push security & hygiene check:** Review every changed file and content before pushing to ensure no credentials, secrets, confidential information, or local development-only files/content are included.
 
