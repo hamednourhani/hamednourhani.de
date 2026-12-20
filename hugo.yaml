@@ -33,13 +33,23 @@ params:
   ShowBreadCrumbs: true
   ShowToc: false
 
+  assets:
+    favicon: "/favicon.ico"
+    favicon16x16: "/favicon-16x16.png"
+    favicon32x32: "/favicon-32x32.png"
+    apple_touch_icon: "/apple-touch-icon.png"
+
   homeInfoParams:
-    Title: "Hamed Nourhani"
-    Content: "Engineering log & daily notes on software, systems, and things I'm reading or building."
+    Title: "Hi, I'm Hamed 👋"
+    Content: "This is my engineering log on distributed systems, architecture, and keeping complex software reliable. I share notes on how AI is changing the way we build software, pragmatic trade-offs, and things I'm learning."
 
   socialIcons:
     - name: "github"
       url: "https://github.com/hamednourhani"
+    - name: "linkedin"
+      url: "https://www.linkedin.com/in/hamed-nourhani-a5011956/"
+    - name: "email"
+      url: "mailto:itstarir@gmail.com"
 
 menu:
   main:
