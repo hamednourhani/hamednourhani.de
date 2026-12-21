@@ -9,7 +9,7 @@ comments: false
 
 <p><small>Based in Germany · <a href="/cv.pdf" download>Download PDF</a></small></p>
 
-Staff Software Engineer with 10+ years of experience building and operating high-throughput distributed systems at global scale (1M+ daily deliveries across 70+ countries). I specialize in fault-isolation architecture, real-time state synchronization, and conflict resolution for Tier-1 services - owning critical initiatives end-to-end from design to safe rollouts and 24/7 operations. I focus heavily on reliability and how systems behave under stress and fault conditions, using pre-release testing, production launches, and post-mortems to design and build systems that roll out safely, fail gracefully, and stay resilient under load.
+Staff Software Engineer with 10+ years of experience building and operating high-throughput distributed systems at global scale (1M+ daily deliveries across 70+ countries). I specialize in fault-isolation architecture and real-time state consistency for Tier-1 services - owning critical initiatives end-to-end from design to safe rollouts and 24/7 operations. I focus heavily on reliability and how services hold up under stress and fault conditions, using pre-release testing, post-release analysis, and post-mortems to learn from real-world behavior and build systems that roll out safely, fail gracefully, and stay resilient under load.
 
 ---
 
