@@ -42,6 +42,4 @@ The real cost isn't just writing the code. It shows up in two places:
 
 ### Next Step
 
-Next, I want to design and run a small experiment to test these assumptions, collect actual metrics, and see how much difference structure, guides, and guardrails really make over time.
-
-If you have already tested something like this, have a different take, or want to suggest what metrics to track, I'd love to hear from you - feel free to reach out and share your experience.
+I've since designed and implemented the testbed and execution harness to test these assumptions and measure how structure, guides, and guardrails hold up over time - you can read the full setup in [Building the testbed for codebase decay](/daily/2026/12/23-building-the-testbed-for-codebase-decay/).
