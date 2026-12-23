@@ -40,8 +40,6 @@ The real cost isn't just writing the code. It shows up in two places:
 * **the rising long-run cost of developing** inside a tangled, legacy codebase, and
 * **the operational cost of failing in prod** - paying for compensations, rolling back, fixing, and repeating that loop.
 
-### Next Step
+### Putting It to the Test
 
-Next, I want to design and run a small experiment to test these assumptions, collect actual metrics, and see how much difference structure, guides, and guardrails really make over time.
-
-If you have already tested something like this, have a different take, or want to suggest what metrics to track, I'd love to hear from you - feel free to reach out and share your experience.
+To test these ideas with real numbers, I designed and built a controlled testbed and execution harness. You can read the full setup in [Building the testbed for codebase decay](/daily/2026/12/23-building-the-testbed-for-codebase-decay/).
