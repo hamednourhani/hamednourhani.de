@@ -22,6 +22,8 @@ I picked a B2B retail inventory and fulfillment slice because it naturally creat
 - **Room for layer-by-layer growth:** Basic CRUD is too shallow to expose structural drift. A retail slice can start with core models and state rules, then absorb queries, multi-step transactions, cancellations, and reconciliation.
 - **Bounded cost per run:** Full enterprise systems sprawl endlessly. Slicing a focused set of flows keeps each run fast and repeatable enough to compare paths without burning the budget on scaffolding.
 
+Below is a conceptual view of the core entities — not prescribed class names for the agent:
+
 ```mermaid
 classDiagram
     class CatalogSKU {
@@ -66,7 +68,7 @@ classDiagram
     Reconciliation ..> Shipment : audits
 ```
 
-The core components in this slice cover:
+The core concepts in this slice cover:
 
 - **Catalog / SKU:** Defines the products and their rules so inventory and orders share a single reference.
 - **Warehouse:** Tracks where stock is physically held across locations.
@@ -76,11 +78,15 @@ The core components in this slice cover:
 - **Shipment:** Records fulfillment and movement once allocated stock leaves the warehouse.
 - **Reconciliation:** Audits inventory and shipment records to catch drift, mismatches, or leftover holds.
 
+Depending on the task set, flows can also extend into suppliers, stores, credit, transfers, and returns.
+
 From there, I pick specific scenarios and shared flows as needed to bring out the real complexity of the system. That keeps the first smoke test small and focused. Once it works, I freeze that setup so future rounds can test different ideas and improvements against the same baseline.
 
 ## The Harness
 
-I skipped heavy automation platforms and multi-agent frameworks. Instead, I built [agent-decay-harness](https://github.com/hamednourhani/agent-decay-harness) as a lightweight CLI runner using standard LangChain components and plain shell tools. It feeds one task at a time into an existing coding agent inside a locked-down environment.
+I skipped heavy automation platforms and multi-agent frameworks. Instead, I built [agent-decay-harness](https://github.com/hamednourhani/agent-decay-harness) as a lightweight CLI runner using standard LangChain components and path-jailed file tools (with no shell access). It feeds one task at a time into an existing coding agent inside a locked-down environment.
+
+Every agent run gets the same seven scoped tools: `list_files`, `search_text`, line-ranged `read_file`, surgical `edit_file` (exact-match find-and-replace), `write_file`, `delete_file`, and a neutral `smoke_check` that only verifies compilation, module import, and `create_system()` startup — revealing zero test scenarios and running zero unit tests. That keeps retries focused on real behavioral bugs rather than syntax typos or naive whole-file rewrites.
 
 ### The Execution Loop
 
@@ -88,19 +94,19 @@ Each task runs through six stages:
 
 | Stage | What Happens | Why It's Set Up This Way |
 | :--- | :--- | :--- |
-| **1. Fresh worktree** | Checkout from baseline tag | Clean slate; no leftovers from earlier runs. |
+| **1. Cold-start task setup** | Fresh agent session on current repo state | Zero chat memory; builds on accumulated code from earlier tasks. |
 | **2. Single task** | Inject one requirement | Agent sees only existing code and the current task - no roadmap. |
-| **3. Unattended run** | Agent edits and runs commands | No chat hints or babysitting that skew time, tokens, or MTTR. |
+| **3. Unattended run** | Agent edits files and runs `smoke_check` | No chat hints or babysitting that skew time, tokens, or MTTR. |
 | **4. Deterministic gate** | Compile + black-box acceptance tests | No AI code review or LLM-as-a-judge. Checks real requirements. |
 | **5. Retry on failure** | Feed test errors back to agent | Tracks the real friction of fixing mistakes as code gets messy. |
 | **6. Snapshot & log** | Append to `run-log.jsonl` | Locks in immutable metrics for that stage. |
 
 ```mermaid
 flowchart LR
-    S1["1. Fresh Worktree"] --> S2["2. Single Task Injection"]
+    S1["1. Cold-Start Session"] --> S2["2. Single Task Injection"]
     S2 --> S3["3. Unattended Agent Run"]
     S3 --> S4["4. Deterministic Compile & Black-Box Gate"]
-    S4 -->|"Fail: feed test errors back"| S3
+    S4 -->|"5. Retry: feed test errors back"| S3
     S4 -->|"Pass"| S6["6. Append Snapshot to run-log.jsonl"]
 ```
 
@@ -112,10 +118,10 @@ Tasks are split into layered increments - starting with core domain primitives a
 
 ### Isolation and Sandboxing
 
-Using branches inside a single workspace isn't enough - coding agents routinely grep parent directories and follow sibling imports. To keep runs strictly isolated, every run spins up a fresh git worktree from a locked baseline commit:
+Using branches inside a single workspace isn't enough - coding agents routinely grep parent directories and follow sibling imports. To keep runs strictly isolated, every run gets its own standalone local git repository starting from a clean baseline:
 
 - The agent process is locked to that working directory (`cwd`).
-- File and shell wrappers block `..` path traversal and symlink escapes, aborting the run immediately if the agent tries to break out.
+- Path-jailed file tools (with no shell access) block `..` path traversal and symlink escapes, aborting the run immediately if the agent tries to break out.
 - Planning notes, future task prompts, and grading tests live completely outside the agent's filesystem.
 
 ```mermaid
@@ -126,10 +132,10 @@ flowchart LR
         Tests["Black-Box Grading Tests"]
     end
 
-    subgraph Sandbox["Isolated Git Worktree (Strict cwd Binding)"]
+    subgraph Sandbox["Isolated Local Git Repo (Strict cwd Binding)"]
         Agent["Coding Agent"]
-        Guards["File & Shell Wrappers (No .. / Symlink Escapes)"]
-        Repo["Locked Baseline Snapshot"]
+        Guards["Path-Jailed File Tools (No Shell, No .. / Symlink Escapes)"]
+        Repo["Clean Baseline (Accumulates Tasks 1..N)"]
         Agent --> Guards --> Repo
     end
 
@@ -143,34 +149,38 @@ As AI-generated increments pile up, a codebase quickly outgrows what any single 
 
 In this harness, I lean directly into that blind spot. Each task is graded solely by external black-box acceptance tests - ignoring agent-written unit tests and skipping mid-run architectural feedback. By keeping pass/fail strictly at the boundary, I let internal structure evolve or decay undisturbed, then track where that hidden divergence surfaces in token cost, retries, churn, and recovery effort (MTTR).
 
+To make sure the gate itself is trustworthy, the acceptance suite is validated with mutation testing against a test-only reference implementation before freezing — confirming seeded bugs actually fail the tests. And when a later task intentionally changes an earlier business rule, its scenario explicitly retires only the contradicted check via `"supersedes"` while verifying the new behavior.
+
 ```mermaid
 flowchart TB
-    subgraph Clean["Path A: Clean Modular Structure"]
+    subgraph Guided["Guided Approach: Modular Structure"]
         C1["Clear Module Boundaries"]
-        C2["Flat Token & Retry Cost"]
+        C2["Measured: Cost, Retries & MTTR"]
         C1 --- C2
     end
 
-    subgraph Tangled["Path B: Internal Structural Decay"]
+    subgraph Unguided["Natural Approach: Drifting Structure"]
         T1["Tangled Cross-Module Dependencies"]
-        T2["Rising Churn, Retries & MTTR"]
+        T2["Measured: Cost, Retries & MTTR"]
         T1 --- T2
     end
 
     Gate["External Black-Box Acceptance Gate (Identical Pass/Fail Surface)"]
 
-    Clean -->|"PASS"| Gate
-    Tangled -->|"PASS"| Gate
+    Guided -->|"PASS"| Gate
+    Unguided -->|"PASS"| Gate
 ```
 
 ### What I'm Measuring
 
 When two systems pass the same edge checks, binary pass/fail stops telling you what's actually diverging - you have to measure the areas where equal-on-the-surface systems separate underneath. Building on that gap, I collect four sets of metrics across every task:
 
-- **Direct cost:** Input, output, and reasoning tokens, wall-clock time, and retry count per task.
+- **Direct cost:** Input, output, and reasoning tokens, dollar cost (`cost_usd`, accounting for prompt caching), wall-clock time, and retry count per task.
 - **Functional integrity:** Pass/fail results against the external black-box acceptance tests and domain invariants.
 - **Structural decay:** File churn in older modules, coupling, module sprawl, and complexity spikes.
 - **Recovery effort (MTTR):** The time, steps, and tokens required to fix regressions when a previously passing test breaks.
+
+External behavior, extension cost, and regression/recovery effort are the primary outcomes; structural metrics are collected as supporting evidence to explain *why* those curves move.
 
 ## Simplifications & Trade-Offs
 
@@ -186,4 +196,4 @@ The target application runs inside a single Python process with in-memory state 
 
 ## What's Next
 
-Next, I'll run the first end-to-end smoke test to verify the harness, freeze the task list and scenarios as a fixed baseline, and run the comparative Python experiment (`exp01-b2b-py`). The actual tasks, run data, and divergence results will follow in the next post.
+With the testbed, harness, and task suite built and frozen, the next post will walk through the comparative Python experiment (`exp01-b2b-py`) — Path A vs. Path B, the raw numbers, and what actually happened.
