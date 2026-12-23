@@ -22,51 +22,9 @@ I picked a B2B retail inventory and fulfillment slice because it naturally creat
 - **Room for layer-by-layer growth:** Basic CRUD is too shallow to expose structural drift. A retail slice can start with core models and state rules, then absorb queries, multi-step transactions, cancellations, and reconciliation.
 - **Bounded cost per run:** Full enterprise systems sprawl endlessly. Slicing a focused set of flows keeps each run fast and repeatable enough to compare paths without burning the budget on scaffolding.
 
-Below is a conceptual view of the core entities — not prescribed class names for the agent:
+Below is a conceptual view of the core entities - not prescribed class names for the agent:
 
-```mermaid
-classDiagram
-    class CatalogSKU {
-        +skuId
-        +productRules
-    }
-    class Warehouse {
-        +warehouseId
-        +location
-    }
-    class InventoryStock {
-        +available
-        +allocated
-        +reserved
-        +inTransit
-        +quarantined
-    }
-    class Order {
-        +orderId
-        +status
-    }
-    class Allocation {
-        +allocationId
-        +quantity
-        +status
-    }
-    class Shipment {
-        +shipmentId
-        +status
-    }
-    class Reconciliation {
-        +auditId
-        +discrepancies
-    }
-
-    CatalogSKU "1" --> "*" InventoryStock : defines
-    Warehouse "1" --> "*" InventoryStock : holds
-    Order "1" --> "*" Allocation : requests
-    InventoryStock "1" --> "*" Allocation : backs
-    Allocation "1" --> "0..1" Shipment : fulfills
-    Reconciliation ..> InventoryStock : audits
-    Reconciliation ..> Shipment : audits
-```
+![Conceptual B2B retail inventory and fulfillment domain slice showing Catalog/SKU, Warehouse, InventoryStock, Order, Allocation, Shipment, and Reconciliation](b2b-retail-domain-slice.jpg)
 
 The core concepts in this slice cover:
 
@@ -86,7 +44,7 @@ From there, I pick specific scenarios and shared flows as needed to bring out th
 
 I skipped heavy automation platforms and multi-agent frameworks. Instead, I built [agent-decay-harness](https://github.com/hamednourhani/agent-decay-harness) as a lightweight CLI runner using standard LangChain components and path-jailed file tools (with no shell access). It feeds one task at a time into an existing coding agent inside a locked-down environment.
 
-Every agent run gets the same seven scoped tools: `list_files`, `search_text`, line-ranged `read_file`, surgical `edit_file` (exact-match find-and-replace), `write_file`, `delete_file`, and a neutral `smoke_check` that only verifies compilation, module import, and `create_system()` startup — revealing zero test scenarios and running zero unit tests. That keeps retries focused on real behavioral bugs rather than syntax typos or naive whole-file rewrites.
+Every agent run gets the same seven scoped tools: `list_files`, `search_text`, line-ranged `read_file`, surgical `edit_file` (exact-match find-and-replace), `write_file`, `delete_file`, and a neutral `smoke_check` that only verifies compilation, module import, and `create_system()` startup - revealing zero test scenarios and running zero unit tests. That keeps retries focused on real behavioral bugs rather than syntax typos or naive whole-file rewrites.
 
 ### The Execution Loop
 
@@ -101,14 +59,7 @@ Each task runs through six stages:
 | **5. Retry on failure** | Feed test errors back to agent | Tracks the real friction of fixing mistakes as code gets messy. |
 | **6. Snapshot & log** | Append to `run-log.jsonl` | Locks in immutable metrics for that stage. |
 
-```mermaid
-flowchart LR
-    S1["1. Cold-Start Session"] --> S2["2. Single Task Injection"]
-    S2 --> S3["3. Unattended Agent Run"]
-    S3 --> S4["4. Deterministic Compile & Black-Box Gate"]
-    S4 -->|"5. Retry: feed test errors back"| S3
-    S4 -->|"Pass"| S6["6. Append Snapshot to run-log.jsonl"]
-```
+![The 6-stage execution loop from cold-start session and single-task injection to deterministic gate, retry on failure, and append-only snapshot logging](execution-loop.jpg)
 
 Once a stage finishes, its metrics - wall-clock time, retry count, token spend, test output, and filesystem snapshot - are written to an append-only log (`run-log.jsonl`). Later steps or harness updates never overwrite earlier records, giving me an immutable audit trail and a clean baseline for future comparisons. Run snapshots and logs are stored in [agent-decay-runs](https://github.com/hamednourhani/agent-decay-runs), keeping the execution history reproducible and easy to diff across runs.
 
@@ -124,24 +75,7 @@ Using branches inside a single workspace isn't enough - coding agents routinely 
 - Path-jailed file tools (with no shell access) block `..` path traversal and symlink escapes, aborting the run immediately if the agent tries to break out.
 - Planning notes, future task prompts, and grading tests live completely outside the agent's filesystem.
 
-```mermaid
-flowchart LR
-    subgraph Control["External Control Workspace (Hidden from Agent)"]
-        Specs["Specs & Planning Notes"]
-        Queue["Task Queue"]
-        Tests["Black-Box Grading Tests"]
-    end
-
-    subgraph Sandbox["Isolated Local Git Repo (Strict cwd Binding)"]
-        Agent["Coding Agent"]
-        Guards["Path-Jailed File Tools (No Shell, No .. / Symlink Escapes)"]
-        Repo["Clean Baseline (Accumulates Tasks 1..N)"]
-        Agent --> Guards --> Repo
-    end
-
-    Queue -->|"Inject 1 task at a time"| Agent
-    Repo -->|"Evaluated outside sandbox"| Tests
-```
+![Isolation and sandboxing architecture separating the external control workspace from the isolated local git repo](isolation-sandboxing.jpg)
 
 ### Black-Box Confidence at the Edge
 
@@ -149,27 +83,9 @@ As AI-generated increments pile up, a codebase quickly outgrows what any single 
 
 In this harness, I lean directly into that blind spot. Each task is graded solely by external black-box acceptance tests - ignoring agent-written unit tests and skipping mid-run architectural feedback. By keeping pass/fail strictly at the boundary, I let internal structure evolve or decay undisturbed, then track where that hidden divergence surfaces in token cost, retries, churn, and recovery effort (MTTR).
 
-To make sure the gate itself is trustworthy, the acceptance suite is validated with mutation testing against a test-only reference implementation before freezing — confirming seeded bugs actually fail the tests. And when a later task intentionally changes an earlier business rule, its scenario explicitly retires only the contradicted check via `"supersedes"` while verifying the new behavior.
+To make sure the gate itself is trustworthy, the acceptance suite is validated with mutation testing against a test-only reference implementation before freezing - confirming seeded bugs actually fail the tests. And when a later task intentionally changes an earlier business rule, its scenario explicitly retires only the contradicted check via `"supersedes"` while verifying the new behavior.
 
-```mermaid
-flowchart TB
-    subgraph Guided["Guided Approach: Modular Structure"]
-        C1["Clear Module Boundaries"]
-        C2["Measured: Cost, Retries & MTTR"]
-        C1 --- C2
-    end
-
-    subgraph Unguided["Natural Approach: Drifting Structure"]
-        T1["Tangled Cross-Module Dependencies"]
-        T2["Measured: Cost, Retries & MTTR"]
-        T1 --- T2
-    end
-
-    Gate["External Black-Box Acceptance Gate (Identical Pass/Fail Surface)"]
-
-    Guided -->|"PASS"| Gate
-    Unguided -->|"PASS"| Gate
-```
+![Guided modular structure versus natural drifting structure both passing the same external black-box acceptance gate](black-box-edge-gate.jpg)
 
 ### What I'm Measuring
 
@@ -196,4 +112,4 @@ The target application runs inside a single Python process with in-memory state 
 
 ## What's Next
 
-With the testbed, harness, and task suite built and frozen, the next post will walk through the comparative Python experiment (`exp01-b2b-py`) — Path A vs. Path B, the raw numbers, and what actually happened.
+With the testbed, harness, and task suite built and frozen, the next post will walk through the comparative Python experiment (`exp01-b2b-py`) - Path A vs. Path B, the raw numbers, and what actually happened.

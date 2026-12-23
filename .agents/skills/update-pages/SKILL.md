@@ -10,6 +10,11 @@ Guide for creating and updating pages in this Hugo + PaperMod site.
 - **Dashes:** Always use a single normal dash (`-`) with spaces (` - `) or punctuation (commas, colons) in content. Never use `--` or em-dashes (`—`).
 - **Date-based folders for daily notes:** Place daily notes under `content/daily/YYYY/MM/DD-short-slug.md`.
 - **Page bundles for media:** When a note includes local images or video clips, use a page bundle (`content/daily/YYYY/MM/DD-short-slug/index.md` + media files) and reference them with relative paths (`![alt](image.png)`).
+- **Image & diagram theme (for AI-generated illustrations):** Reuse the editorial hand-sketched technical diagram aesthetic from `content/daily/2026/12/20-the-game-didnt-change-new-players-joined/system-structure-comparison.jpg` (and `2026/12/23-building-the-testbed-for-codebase-decay/*.jpg`):
+  - **Format & style:** 16:9 widescreen, clean editorial hand-sketched illustration, dark charcoal ink outlines, soft watercolor/marker fills, generous whitespace.
+  - **Background:** Warm cream / off-white textured paper.
+  - **Palette:** Soft slate blue and muted sage teal for clean/structured/control elements; warm amber/ochre and terracotta/rust for decay, warning, failure, or retry paths.
+  - **Typography:** Bold uppercase sans-serif title/headers with a thin dark underline, crisp sans-serif box labels, and small handwritten-style italic margin notes.
 - **Diagrams:** Use fenced `mermaid` code blocks directly in Markdown; `layouts/_default/_markup/render-codeblock-mermaid.html` handles rendering.
 - **No dummy content:** Only create or update pages explicitly requested. Keep `content/cv.md` and `content/daily/` free of placeholder entries.
 - **Comments:** Giscus comments are enabled globally (`params.comments: true` in `hugo.yaml`) for daily posts. Any new static or non-post page (like `content/cv.md`, `content/archives.md`, `content/search.md`) must set `comments: false` in its frontmatter.
