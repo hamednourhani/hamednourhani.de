@@ -110,6 +110,6 @@ Real engineering teams sit across a wide spectrum - from detailed upfront specs 
 
 The target application runs inside a single Python process with in-memory state - no databases, no networking, no async queues, and no distributed services. That deliberately leaves out real-world production failure modes like network latency, connection timeouts, deadlocks, and eventual consistency. Distributed infrastructure adds flakiness, slows down iteration, and burns budget on environment setup. Keeping v1 in-memory makes runs fast, cheap, and deterministic so I can isolate code comprehension and structural decay first; multi-process and distributed stress tests can come later.
 
-## What's Next
+## The First Experiment
 
-With the testbed, harness, and task suite built and frozen, the next post will walk through the comparative Python experiment (`exp01-b2b-py`) - Path A vs. Path B, the raw numbers, and what actually happened.
+With the testbed, harness, and task suite built and frozen, I ran the first comparative Python experiment (`exp01-b2b-py`) - Path A vs. Path B, the raw numbers, and the surprising outcome. You can read the full breakdown in [Testing codebase decay in Python: when the monolith beat modular code](/daily/2026/12/23-exp01-when-the-monolith-won/).
