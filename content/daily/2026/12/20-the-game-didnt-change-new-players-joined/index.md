@@ -40,6 +40,6 @@ The real cost isn't just writing the code. It shows up in two places:
 * **the rising long-run cost of developing** inside a tangled, legacy codebase, and
 * **the operational cost of failing in prod** - paying for compensations, rolling back, fixing, and repeating that loop.
 
-### Next Step
+### Putting It to the Test
 
-I've since designed and implemented the testbed and execution harness to test these assumptions and measure how structure, guides, and guardrails hold up over time - you can read the full setup in [Building the testbed for codebase decay](/daily/2026/12/23-building-the-testbed-for-codebase-decay/).
+To test these ideas with real numbers, I designed and built a controlled testbed and execution harness. You can read the full setup in [Building the testbed for codebase decay](/daily/2026/12/23-building-the-testbed-for-codebase-decay/).
