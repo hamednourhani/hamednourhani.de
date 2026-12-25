@@ -113,7 +113,7 @@ agenttrial run \
 agenttrial report b2b-retail-demo
 ```
 
-## Current Boundaries, Roadmap, and Non-Goals
+## Current Boundaries and Roadmap
 
 I want to be just as honest about what `agenttrial` does *not* do yet:
 
@@ -123,7 +123,6 @@ I want to be just as honest about what `agenttrial` does *not* do yet:
   - Language-agnostic shell smoke checks, HTTP and command-line black-box gates, and TypeScript/Go structural metrics.
   - Remote pinned git suite resolution and pre-rollout CI gates that compare baseline and candidate setups.
   - Containerized workspaces for multi-service experiments when a real experiment demands them, plus an optional static report viewer.
-- **Explicit non-goals:** `agenttrial` will not become a hosted SaaS runner, a public benchmark leaderboard, a general-purpose coding agent, or a repo with domain suites bundled inside it. Keeping the core small and separate from the questions it tests is the whole point.
 
 ## Links
 
