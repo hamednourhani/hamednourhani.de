@@ -21,9 +21,9 @@ The trouble starts with the second experiment. Whenever I wanted to change one v
 
 So I split the system into three separate boundaries:
 
-- **[agenttrial](https://github.com/hamednourhani/agenttrial)** - the reusable runner, completely free of domain-specific identifiers.
-- **[agenttrial-suites](https://github.com/hamednourhani/agenttrial-suites)** - treatment-neutral Suite Packs holding the standing brief, ordered task prompts, hidden black-box scenarios, optional reference code, and mutation tests.
-- **[agenttrial-runs](https://github.com/hamednourhani/agenttrial-runs)** (or any local `--runs-root`) - the permanent record holding frozen suite snapshots, per-arm treatments, append-only event logs, exported final code, and deterministic reports.
+- **[agenttrial](https://github.com/hamednourhani/agenttrial)** - the reusable runner, completely free of domain-specific logic or terminology.
+- **[agenttrial-suites](https://github.com/hamednourhani/agenttrial-suites)** - treatment-neutral suites holding the shared interface brief, ordered task prompts, hidden black-box checks, optional reference solutions, and self-tests.
+- **[agenttrial-runs](https://github.com/hamednourhani/agenttrial-runs)** (or any local results folder) - the permanent record holding frozen suite snapshots, per-arm treatments, append-only event logs, exported final code, and deterministic reports.
 
 ![Splitting the runner from the suites](splitting-runner-from-suites.jpg)
 
@@ -31,39 +31,39 @@ The suite is the question and the ruler, the runner applies it identically to ev
 
 ## Architecture: A Small Core Around Five Contracts
 
-The longitudinal loop almost never changes: freeze the suite, hand the agent one blind task, check it, retry within a budget, log, and report. What changes is everything around it - today OpenAI-compatible API calls and Python subprocess gates, tomorrow coding-agent CLIs, HTTP/CLI gates, other languages, and containerized sandboxes.
+The longitudinal loop almost never changes: freeze the suite, hand the agent one blind task, check it, retry within a budget, log, and report. What changes is everything around it - today OpenAI-compatible API calls and Python subprocess checks, tomorrow coding-agent CLIs, HTTP or command-line checks, other languages, and containerized sandboxes.
 
-If the core engine imported Python test logic or a specific LLM SDK, every new experiment would mean surgery on the engine. Instead, the core owns only orchestration, snapshotting, schema validation, feedback formatting, and append-only logging. Everything swappable plugs into one of five typed `Protocol` contracts:
+If the core engine knew about Python test runners or a specific LLM SDK, every new experiment would mean surgery on the engine. Instead, the core owns only orchestration, snapshotting, validation, feedback formatting, and append-only logging. Everything swappable plugs into one of five contracts:
 
 ![Small core surrounded by five contracts and pluggable adapters](core-contracts-adapters.jpg)
 
-- **Agent** runs one turn against a workspace and returns normalized tokens, cost, served model, stop reason, and tool stats (`direct_api`, `stub`).
-- **Workspace** manages isolated git state, task checkpoints, clean final code export, and history-preserving forks (`local_git`).
-- **SmokeCheck** verifies the code still compiles and boots before grading, revealing zero scenarios (`python_callable`).
-- **Gate** is the sole pass/fail authority, running all cumulative black-box scenarios in a fresh child process (`python_subprocess`).
-- **Metrics** collects optional structural signals after each task without ever blocking pass/fail (`baseline_git`, `python_ast`).
+- **Agent** runs one turn against a workspace and reports normalized tokens, cost, served model, stop reason, and tool usage.
+- **Workspace** manages isolated repository state, task checkpoints, clean final code export, and history-preserving forks.
+- **SmokeCheck** verifies the code still compiles and boots before grading, without revealing any test scenarios.
+- **Gate** is the sole pass/fail authority, running all cumulative black-box checks in a fresh isolated process.
+- **Metrics** collects optional structural signals after each task without ever blocking pass or fail.
 
 ### Five Architectural Decisions That Keep It Honest
 
-Having five interfaces on a whiteboard is easy. Keeping new adapters cheap, old logs readable, and comparisons trustworthy takes strict guardrails enforced in CI:
+Having five interfaces on a whiteboard is easy. Keeping new adapters cheap, old logs readable, and comparisons trustworthy takes strict guardrails enforced automatically in CI:
 
-1. **Strict one-way layer boundaries.** Core and adapters exchange only frozen dataclasses from a standard-library-only `contracts/` package. `import-linter` fails CI if `core/` imports concrete adapters, if `contracts/` depends on anything external, or if one adapter imports another. The public `contracts.__all__` surface is snapshot-pinned in tests so changes cannot slip in silently.
-2. **Versioned JSON Schemas with in-memory upcasting.** Five formal schemas (`suite`, `scenario`, `provenance`, `treatment`, `run-log`) govern every suite input and output file. Their SHA-256 hashes are pinned in CI, and an in-memory upcaster lets newer runners keep reading older experiment logs cleanly as formats evolve.
-3. **Snapshot-first execution and frozen treatment identity vs. overridable limits.** The moment an experiment starts, the runner atomically copies the suite into `snapshot/` (writing `provenance.json` last as the completion marker) and snapshots every `--context` file into `treatments/<arm>/context/`. Live edits to suites or guides can never leak into a running or resumed arm. Passing a treatment flag on resume is rejected outright (`exit 2`), while operational safety caps (`--max-iters`, `--max-task-tokens`, `--max-response-tokens`, `--step-cap`, `--auto-smoke-retries`, `--request-timeout`, `--provider-retries`) can be adjusted on resume and are recorded transparently in `limits_changed` notes.
-4. **Event-stream telemetry with honest cost accounting.** Every step appends a schema-validated JSON line to `run-log.jsonl`. Totals sum `iteration_finished` events rather than only `task_finished`, so a crash or stall mid-attempt never hides spent tokens. Input tokens always include `cached_tokens`, reasoning tokens and `served_model` are tracked, truncated replies (`finish_reason=length`) are counted under `extensions.direct_api.truncated_responses`, unknown `(host, model)` pricing reports `n/a` (never `$0`), and `REPORT.md` is byte-identical on regeneration with no hidden averages or pre-judged verdicts.
-5. **Blind delivery, env scrubbing, and path privacy.** `direct_api` exposes six pure path-jailed file tools (`read_file`, `write_file`, `edit_file`, `list_files`, `delete_file`, `search_files`) with no shell access and no agent-callable `smoke_check`. Only the environment variable *name* (`--api-key-env`) is accepted and stored, preventing keys from ever being sent to the wrong host. Smoke checks and gates run in fresh child processes with an allow-listed environment (`PATH`, `PYTHONDONTWRITEBYTECODE=1`, `PYTHONPATH=<workspace>`), and `PathScrubber` strips workstation paths from logs, tracebacks, gate feedback, and reports.
+1. **Strict one-way boundaries.** Core and adapters communicate only through immutable data objects in a dependency-free contract layer. Automated checks fail the build if the core depends on concrete adapters, if the contract layer pulls in external packages, if one adapter imports another, or if the public contract surface drifts silently.
+2. **Versioned schemas with automatic compatibility.** Every suite definition, check, provenance record, treatment description, and log event conforms to a formal versioned schema. Schema fingerprints are locked in CI, and an in-memory upcaster lets newer versions of the runner keep reading older experiment logs cleanly as formats evolve.
+3. **Frozen snapshots, locked treatments, and transparent limit overrides.** When an experiment starts, the runner atomically snapshots the suite and each arm's context files. Editing live suites or guides afterward can never leak into a running or resumed arm. Changing what an arm *is* (its model, prompt context, or provider settings) is blocked on resume so comparisons stay fair, while operational safety caps (retries, token budgets, response size, step limits, timeouts) can be adjusted after a stall and are recorded automatically as explicit change notes in the log.
+4. **Honest, crash-proof cost and telemetry accounting.** Every step appends a validated event to an append-only log. Report totals sum individual iterations rather than only completed tasks, so a stall or crash mid-attempt never hides spent tokens. Prompt-cache and reasoning tokens are normalized, truncated model responses are counted, the actual model served by the provider is recorded, unknown pricing is reported as unavailable rather than zero, and generated reports are deterministic with no hidden averages or pre-judged verdicts.
+5. **Blind delivery, scrubbed environments, and path privacy.** The built-in API agent exposes only six path-jailed file tools with no shell access and no agent-callable smoke check. Only the *name* of the credential environment variable is accepted and stored, preventing an API key from ever being sent to the wrong host. Smoke checks and gates execute in fresh child processes with an allow-listed environment, and every log, traceback, feedback message, and report strips local workstation paths automatically.
 
 ## Inside One Task Loop
 
-For every task in natural order (`task_01`, `task_02`, ...), the core drives the same bounded loop:
+For every task in order, the core drives the same bounded loop:
 
 ![A small loop around five contracts](five-contracts-loop.jpg)
 
-1. **Blind prompt assembly.** The agent receives only the current task prompt, the optional neutral `standing_brief.md`, and the arm's ordered `--context` blocks. Future tasks, `scenarios/`, `hooks.py`, `reference/`, and `tests/` never enter the workspace.
-2. **Bounded auto smoke check.** After each turn, the harness runs `SmokeCheck` in a fresh subprocess. If it fails to compile or boot, the agent gets up to `auto_smoke_retries` fix turns inside the same iteration (set `0` to skip entirely).
-3. **Cumulative black-box gate.** `Gate` executes every scenario from `task_01` through the current task (minus any older checks explicitly retired via `"supersedes"` when a rule intentionally changes). Passing or failing depends strictly on observable `handle(request)` outputs.
-4. **Deterministic feedback channel.** If the gate fails and budget remains, the core-owned `FeedbackFormatter` returns a capped (max 15 failures), path-scrubbed summary without ever exposing scenario files on disk.
-5. **Optional metrics, checkpoint, and clean export.** After the gate finishes, `Metrics` collectors record structural evidence (such as file count, LOC, churn, complexity, or import cycles), `Workspace` checkpoints the commit with neutral git identity (`agenttrial@local`), and clean code (no `.git` or bytecode) is exported to `code/<arm>/<run_id>/`.
+1. **Blind prompt assembly.** The agent sees only the current task prompt, the optional neutral interface brief, and the arm's ordered context blocks. Future tasks, hidden checks, reference code, and suite tests never enter the workspace.
+2. **Bounded auto smoke check.** After each turn, the harness verifies the code compiles and starts in a fresh process. If it fails to boot, the agent gets a small number of fix turns inside the same iteration before grading begins (or the check can be skipped entirely).
+3. **Cumulative black-box gate.** The gate runs every check from the first task through the current task, skipping only older checks explicitly retired when a later task intentionally changes a rule. Pass or fail depends strictly on observable behavior at the boundary.
+4. **Deterministic feedback channel.** When checks fail and budget remains, the runner returns a capped, path-scrubbed summary of failures without ever exposing the test files on disk.
+5. **Optional metrics, checkpoint, and clean export.** After grading, structural collectors record supporting evidence (size, churn, complexity, coupling), the workspace checkpoints the commit with a neutral identity, and clean final code without repository metadata or bytecode is exported for inspection.
 
 ## What `agenttrial` Does Today (`v0.2.0`)
 
@@ -75,13 +75,13 @@ pip install agenttrial      # or: pipx install agenttrial / uv tool install agen
 
 What ships today:
 
-- **Offline validation and dry runs (`stub` agent):** `agenttrial validate` checks schemas, 1:1 task/scenario pairing, `supersedes` targets, path containment, and `hooks.py` syntax for free. The scripted `stub` agent runs the full loop with zero API keys so suite authors can prove a reference solution passes and deliberately broken mutants fail.
-- **Real runs (`direct_api` adapter):** Talks to OpenAI-compatible chat-completions endpoints (OpenAI, DeepSeek, OpenRouter, Gemini's OpenAI-compatible endpoint) with sequential function calling, committed hashed prompt and tool assets, exponential backoff retries on `429`/`5xx`/network errors, and `--temperature none` support for reasoning models.
-- **Arbitrary N arms x K replicates and task slicing:** Add new arms onto the same frozen snapshot, run independent replicates (`--run-id run-02`), or test a cheap subset first (`--tasks task_01..task_03`).
-- **Generous, tunable safety defaults (`v0.2.0`):** Defaults are centralized in `contracts/defaults.py` (`max_iters=10`, `max_task_tokens=20M`, `max_response_tokens=16384`, `step_cap=150`, `auto_smoke_retries=3`, `request_timeout=240s`, `provider_retries=5`) so multi-file runs do not stall prematurely, and you can tighten them on demand.
-- **Safe resume and history-preserving forks:** Stalls (`exit 6`: `max_iters`, `token_cap`, `step_cap`, `context_overflow`) and provider errors (`exit 7`: `infra_error`) are distinct and resumable from the task's clean base commit. `--fork-from <arm>:<run_id>@<task_id>` branches a new arm from any passed task commit with full git history.
-- **Live observability and concurrency safety:** Per-run `flock` locks, atomic `.state.json` heartbeats, `stderr` progress prefixes, `agenttrial status <id> --json` (`running` / `stale` / `next_action`), and always-DEBUG scrubbed operator logs under `.logs/`.
-- **Vendor-agnostic AI skills:** Two bundled playbooks (`suite-design` and `run-experiment` under `.claude/skills/`) plus built-in `agenttrial guide` output let humans and AI assistants design, validate, run, and analyze suites consistently.
+- **Offline validation and zero-cost dry runs:** Validate suite structure, pairing, retired rules, path safety, and syntax for free. A built-in scripted stub agent runs the full loop with no API keys so suite authors can prove a working solution passes and deliberately broken variants fail before spending a cent.
+- **OpenAI-compatible live runs:** Talk to OpenAI-compatible chat-completions endpoints (OpenAI, DeepSeek, OpenRouter, Gemini's OpenAI-compatible endpoint) with sequential tool calling, hashed prompt and tool definitions, automatic exponential backoff on transient failures, and omitted temperature support for reasoning models.
+- **Multi-arm comparisons, replicates, and slicing:** Add new arms onto the same frozen snapshot, run independent replicates of an arm, or run a cheap slice of tasks first.
+- **Generous, tunable safety defaults:** Out of the box, retry, token, response-length, step, timeout, and smoke-check caps are set high enough that multi-file runs do not stall prematurely - and can be tightened on demand for tight budgets.
+- **Safe resume and history-preserving forks:** Model stalls (budgets, steps, context overflow) and provider failures (rate limits, outages, network drops) are cleanly separated and resumable from the last clean checkpoint. You can also fork a new arm from any passed task with full git history.
+- **Live observability and safe concurrency:** Per-run locks prevent overlapping writes to the same run, live heartbeats distinguish active runs from stale ones, structured status output suggests the next action, and scrubbed debug logs stay local for troubleshooting.
+- **Built-in guides and vendor-agnostic AI skills:** Packaged playbooks and assistant skills help both humans and AI agents design, validate, run, monitor, and interpret experiments consistently.
 
 A minimal A/B comparison looks like this:
 
@@ -89,7 +89,7 @@ A minimal A/B comparison looks like this:
 # 1. Validate the suite offline (free, zero LLM calls)
 agenttrial validate agenttrial-suites/codebase-decay-b2b-retail-py/suite
 
-# 2. Run the control arm (creates the experiment and freezes snapshot/)
+# 2. Run the control arm (creates the experiment and freezes the snapshot)
 agenttrial run \
   --suite agenttrial-suites/codebase-decay-b2b-retail-py/suite \
   --experiment-id b2b-retail-demo \
@@ -109,20 +109,20 @@ agenttrial run \
   --model deepseek-flash \
   --context agenttrial-suites/codebase-decay-b2b-retail-py/treatments/path_a_guide.md
 
-# 4. Print summary and atomically write REPORT.md
+# 4. Print the summary and write the deterministic report
 agenttrial report b2b-retail-demo
 ```
 
 ## Current Boundaries, Roadmap, and Non-Goals
 
-I want the documentation to be just as honest about what `agenttrial` does *not* do yet:
+I want to be just as honest about what `agenttrial` does *not* do yet:
 
-- **Today's scope (Phase 1):** Only OpenAI-compatible HTTP APIs (`direct_api`) and the offline `stub` agent are implemented. Suites currently use Python black-box gates (`python_subprocess`) and smoke checks (`python_callable`). Subprocess execution scrubs environment variables, but filesystem and network access are not yet OS-sandboxed - run untrusted code under a disposable OS user or machine.
-- **Planned next (Phases 2-4):** Every upcoming capability slots behind one of the existing five contracts:
-  - External CLI agent adapters (`Claude Code`, `Codex`, `opencode`) with native tool and telemetry bundles.
-  - Non-Python smoke checks (`shell_command`), HTTP and CLI black-box gates, and `ts_ast` / `go_ast` metrics collectors.
-  - Remote git suite resolution (`git+https://...@sha#subdir=...`) and pre-rollout CI regression gates comparing `baseline` vs. `candidate` setups.
-  - Containerized Docker `Workspace` sandboxes for multi-service experiments if a real experiment demands them, plus an optional static viewer over `run-log.jsonl`.
+- **Today's scope:** Only OpenAI-compatible HTTP endpoints and the offline stub agent are implemented. Suites currently use Python black-box checks and smoke checks. Subprocess execution scrubs environment variables, but filesystem and network access are not yet OS-sandboxed - run untrusted code under a disposable OS user or machine.
+- **Planned next:** Every upcoming capability slots behind one of the existing five contracts:
+  - External coding-agent CLIs (Claude Code, Codex, opencode) with their native tools and telemetry.
+  - Language-agnostic shell smoke checks, HTTP and command-line black-box gates, and TypeScript/Go structural metrics.
+  - Remote pinned git suite resolution and pre-rollout CI gates that compare baseline and candidate setups.
+  - Containerized workspaces for multi-service experiments when a real experiment demands them, plus an optional static report viewer.
 - **Explicit non-goals:** `agenttrial` will not become a hosted SaaS runner, a public benchmark leaderboard, a general-purpose coding agent, or a repo with domain suites bundled inside it. Keeping the core small and separate from the questions it tests is the whole point.
 
 ## Links
