@@ -91,4 +91,4 @@ Staff Software Engineer with 10+ years of experience building and operating high
 - [Email](mailto:itstarir@gmail.com)
 - [LinkedIn](https://www.linkedin.com/in/hamed-nourhani-a5011956/)
 - [GitHub](https://github.com/hamednourhani)
-- [Blog (Medium)](https://medium.com/@itstarir)
+- [Daily Notes](/daily/)
