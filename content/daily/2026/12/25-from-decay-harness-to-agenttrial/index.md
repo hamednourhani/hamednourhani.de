@@ -7,9 +7,9 @@ tags: ["ai-agents", "architecture", "experiment", "testing"]
 
 ## Outgrowing the First Harness
 
-In [Building the testbed for codebase decay](/daily/2026/12/23-building-the-testbed-for-codebase-decay/) I walked through the original setup. Its runner and output stay frozen in [agent-decay-harness](https://github.com/hamednourhani/agent-decay-harness) and [agent-decay-runs](https://github.com/hamednourhani/agent-decay-runs), so every number stays reproducible.
+In [Building the testbed for codebase decay](/daily/2026/12/23-building-the-testbed-for-codebase-decay/), I set up the original blind harness, and in [Testing codebase decay in Python: when the monolith beat modular code](/daily/2026/12/23-exp01-when-the-monolith-won/), I used it to run `exp01-b2b-py`. That runner and its output stay frozen in [agent-decay-harness](https://github.com/hamednourhani/agent-decay-harness) and [agent-decay-runs](https://github.com/hamednourhani/agent-decay-runs), so every number remains reproducible.
 
-The next experiments need different coding agents, stronger models, warm memory, compiled languages, and domains outside retail. The first prototype was never built for that.
+`exp01` gave me a baseline, and a list of follow-up questions: stronger reasoning models, warm memory, different coding-agent CLIs, compiled languages, and domains outside retail. The first prototype was never built to vary those cleanly.
 
 ## Splitting the Runner From the Suites
 
@@ -39,37 +39,21 @@ So the core owns only the loop. Everything else sits behind one of five contract
 
 ## How It Stays Extensible
 
-Having five contracts is easy. Keeping a new adapter cheap and safe takes enforcement:
+Having five contracts is easy. Keeping a new adapter cheap and isolated takes a few strict rules:
 
 ![How it stays extensible](extensible-contracts-architecture.jpg)
 
-- **Typed boundaries.** Core and adapters exchange only frozen dataclasses from a standard-library-only `contracts/` package. No adapter sees engine internals.
-- **Enforced dependencies.** An import linter fails the build if the core imports anything but the contracts, or one adapter imports another.
-- **Adapters by name.** A suite or run names its adapters. A registry builds each one and validates its config against the adapter's own schema before anything runs. Registration is in-process today; installable third-party adapters come later.
-- **One telemetry shape for every agent.** Tokens (cached and reasoning included), served model, and cost or "unknown". Agent-specific data goes into namespaced extension fields, so a CLI agent can join the same report without the core learning its log format.
-- **The stub is the test double.** The offline stub agent lets suite authors prove a correct solution passes and a broken one fails, for free. The same stub drives the contract tests every adapter must pass.
-- **Versioned formats.** Every file format has a schema version and an upcaster. v1 is frozen, so old experiments stay readable.
-- **Cold sessions, for now.** Each task starts with only the code in the workspace. The session mode is already a typed field, which is where warm memory will plug in.
+- **Strict boundaries.** Core and adapters exchange only frozen dataclasses from a standard-library-only `contracts/` package. An import linter fails the build if the core imports anything outside `contracts/`, or if one adapter imports another.
+- **One telemetry shape.** Every agent reports the same core fields - tokens (cached and reasoning included), served model, and cost (or `"unknown"`) - while agent-specific details sit in namespaced extensions. That lets CLI agents and direct API runners feed the exact same report.
+- **Free validation and readable history.** An offline stub agent lets suite authors prove a good solution passes and a broken one fails without spending API credits, and versioned run formats keep older experiments readable as the schema evolves.
 
-A new agent or language means implementing one contract and passing its tests. Freezing, logging, and reporting stay untouched.
+Adding a new agent or language means implementing one contract and passing its contract tests. Freezing, logging, and reporting stay untouched.
 
-## Built-In Fairness
+## What's Next and Non-Goals
 
-Fair comparison can't depend on remembering not to edit a prompt mid-run. So the design enforces it:
+Every planned item in the diagram above - coding-agent CLIs like Claude Code and Codex, HTTP and command-line gates for Java, Go, and TypeScript, and installable third-party adapters - slots behind an existing contract. The first non-Python experiment will test whether that bet holds.
 
-- **Treatment-neutral suites.** A suite holds only the domain, tasks, and checks, never the guide, model, or prompt under test. It is validated data outside the runner, so anyone can write one for their own domain (with an AI assistant if they like) without touching `agenttrial`.
-- **Snapshot first.** The suite is frozen once per experiment. Each arm gets its own workspace and grading process, so resume and fork never pick up edited files, and future tasks stay hidden. Local paths are scrubbed from every output, and API keys are never stored, only the name of their environment variable.
-- **Honest reports.** Deterministic output that shows stalls, unknown prices, and model substitutions by the provider, with no averaging and no verdicts.
-
-## Scope
-
-| | |
-| --- | --- |
-| **Built** | Single-process Python systems, any OpenAI-compatible chat API, and the offline stub: five contracts, seven adapters. |
-| **Planned** | Coding-agent CLIs; HTTP and command-line gates as the path to Java, Go, and TypeScript; installable third-party adapters. |
-| **Not a goal** | A hosted runner, a public leaderboard, or real suites bundled in the runner. |
-
-Every planned item is a new adapter behind an existing contract. The first non-Python experiment will show whether that bet holds.
+Just as important is what `agenttrial` will not become: a hosted runner, a public leaderboard, or a repo with real suites bundled inside it. Keeping the runner small and separate from the questions it tests is the whole point.
 
 ## Links
 
