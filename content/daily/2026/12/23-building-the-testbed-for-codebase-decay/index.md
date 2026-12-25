@@ -113,3 +113,5 @@ The target application runs inside a single Python process with in-memory state 
 ## The First Experiment
 
 With the testbed, harness, and task suite built and frozen, I ran the first comparative Python experiment (`exp01-b2b-py`) - Path A vs. Path B, the raw numbers, and the surprising outcome. You can read the full breakdown in [Testing codebase decay in Python: when the monolith beat modular code](/daily/2026/12/23-exp01-when-the-monolith-won/).
+
+> **Update (2026-12-25):** The original prototype (`agent-decay-harness`) and its outputs (`agent-decay-runs`) are now frozen as an archive so every published number remains reproducible. The runner has been rebuilt as [agenttrial](https://github.com/hamednourhani/agenttrial), with standalone suites in [agenttrial-suites](https://github.com/hamednourhani/agenttrial-suites) and new published runs in [agenttrial-runs](https://github.com/hamednourhani/agenttrial-runs). See [Rebuilding the Testbed: agenttrial](/daily/2026/12/25-from-decay-harness-to-agenttrial/) for the new architecture.

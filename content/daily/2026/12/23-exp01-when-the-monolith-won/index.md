@@ -109,3 +109,5 @@ You don't have to take my summary for it - everything from this run is public an
 - **Runner repository:** [`agent-decay-harness`](https://github.com/hamednourhani/agent-decay-harness)
 
 If you see a flaw in the setup, a better metric to pull from the logs, or a variation you want tested next, feel free to poke at the repos and let me know.
+
+> **Update (2026-12-25):** `agent-decay-harness` and `agent-decay-runs` are now frozen as the archive for this first round. The runner has been rebuilt as [agenttrial](https://github.com/hamednourhani/agenttrial), with the B2B retail suite moved to [agenttrial-suites](https://github.com/hamednourhani/agenttrial-suites) and a second round of this same 37-task experiment published in [agenttrial-runs/experiments/exp01-b2b-py](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp01-b2b-py) (including a side-by-side comparison between both rounds). Read more in [Rebuilding the Testbed: agenttrial](/daily/2026/12/25-from-decay-harness-to-agenttrial/).
