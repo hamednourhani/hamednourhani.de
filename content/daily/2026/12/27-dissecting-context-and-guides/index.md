@@ -107,7 +107,7 @@ If you write guidance for coding agents today, I would start short, leave out an
 ## What This Does - and Doesn't - Prove
 
 - **One run per setup.** Small cost gaps are ties until repeated runs say otherwise. The bloated guide's gap is large enough that I trust its direction.
-- **Only 11 tasks.** I had planned all 23 and stopped early to control spend. The monolith may look very different later.
+- **Only 11 tasks.** I had planned all 23, but the main signals had already appeared by task 11, so I stopped there to control spend. The monolith may still look very different later.
 - **Mostly exploration.** Only the roadmap question was written down before the runs. The other variations came as results arrived.
 - **One narrow setting.** Greenfield, in-memory Python, one inexpensive model (`deepseek-flash`), a fresh session for every task.
 - **Baselines ran separately.** They ran the evening before, on a slightly older version of the runner.
@@ -115,7 +115,7 @@ If you write guidance for coding agents today, I would start short, leave out an
 
 ## What's Next
 
-First, repeat the close setups, because that decides whether any of the small gaps are real. Then run the roadmap with a code map over all 23 tasks. After that: hidden tests on the finished codebases, stronger reasoning models, and typed languages where the compiler catches wiring mistakes.
+This experiment closes here. Next up are different dimensions of the problem: hidden tests on the finished codebases, stronger reasoning models, and typed languages where the compiler catches wiring mistakes.
 
 ## Inspect It Yourself
 
