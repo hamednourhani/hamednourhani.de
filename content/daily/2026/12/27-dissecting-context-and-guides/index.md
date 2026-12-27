@@ -158,8 +158,8 @@ Everything from this run is public, including every guidance text, the generated
 
 - **Full report for this experiment:** [`experiments/exp03-b2b-known-roadmap-py/`](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp03-b2b-known-roadmap-py)
 - **Baselines:** [`experiments/exp02-b2b-compact-py/`](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp02-b2b-compact-py)
-- **Runner:** [hamednourhani/agenttrial](https://github.com/hamednourhani/agenttrial)
-- **Suites:** [hamednourhani/agenttrial-suites](https://github.com/hamednourhani/agenttrial-suites)
-- **Published runs:** [hamednourhani/agenttrial-runs](https://github.com/hamednourhani/agenttrial-runs)
+- **Runner:** [agenttrial](https://github.com/hamednourhani/agenttrial)
+- **Suites:** [agenttrial-suites](https://github.com/hamednourhani/agenttrial-suites)
+- **Published runs:** [agenttrial-runs](https://github.com/hamednourhani/agenttrial-runs)
 
 If you see a flaw in the setup, or you want your own guide tested this way, let me know.
