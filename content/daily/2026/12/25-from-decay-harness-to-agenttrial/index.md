@@ -127,9 +127,9 @@ I want to be just as honest about what `agenttrial` does *not* do yet:
 ## Links
 
 - **Package (PyPI):** [pypi.org/project/agenttrial](https://pypi.org/project/agenttrial/)
-- **Runner:** [hamednourhani/agenttrial](https://github.com/hamednourhani/agenttrial)
-- **Suites:** [hamednourhani/agenttrial-suites](https://github.com/hamednourhani/agenttrial-suites)
-- **Published runs:** [hamednourhani/agenttrial-runs](https://github.com/hamednourhani/agenttrial-runs)
+- **Runner:** [agenttrial](https://github.com/hamednourhani/agenttrial)
+- **Suites:** [agenttrial-suites](https://github.com/hamednourhani/agenttrial-suites)
+- **Published runs:** [agenttrial-runs](https://github.com/hamednourhani/agenttrial-runs)
 - **Frozen original harness & run:** [agent-decay-harness](https://github.com/hamednourhani/agent-decay-harness) · [agent-decay-runs](https://github.com/hamednourhani/agent-decay-runs)
 
 If you model a different domain or spot a blind spot in these boundaries, I'd love to hear about it.
