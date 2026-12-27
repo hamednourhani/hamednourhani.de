@@ -98,6 +98,8 @@ That makes `exp01` a starting baseline - not a final verdict. Next, I plan to re
 - **Brownfield fork-swap:** take the finished Guided and Unguided codebases and swap whether the agent gets a guide - testing whether agents amplify existing structure.
 - **Compiled, statically typed languages** (`Java`, `Go`, `TypeScript`): where a compiler immediately catches cross-module wiring mistakes before runtime.
 
+> **Update (2026-12-27):** The first of these follow-ups is out. I packed the 37 tasks into a compact 23-task suite and changed only the guidance the agent received, over the first 11 tasks. Read more in [Testing codebase decay in Python: taking the AI guide apart](/daily/2026/12/27-dissecting-context-and-guides/).
+
 ## Inspect It Yourself
 
 You don't have to take my summary for it - everything from this run is public and reproducible:
