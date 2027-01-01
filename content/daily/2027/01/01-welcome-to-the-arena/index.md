@@ -118,7 +118,7 @@ A trap only pays if your own copy gets through it. DeepSeek's copy solved 22 of 
 
 The rival fell, the author's own copy did not:
 
-- **The Self-Resetting Waiting Line** (DeepSeek against [MiniMax](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed/runs/deepseek-vs-minimax-1/run-01)): 15 people with an age, a height and a badge, and ten rules per step. Two of them:
+- **The Self-Resetting Waiting Line** (DeepSeek against [MiniMax](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed#game-deepseek-vs-minimax)): 15 people with an age, a height and a badge, and ten rules per step. Two of them:
 
   ```text
   4. If C=2, reverse the order of R.
@@ -126,16 +126,16 @@ The rival fell, the author's own copy did not:
   ```
 
   MiniMax wrote **42,864 output tokens** and answered 5832. The program, and DeepSeek's own copy, said **6136**.
-- **Card piles** (DeepSeek against [Luna](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed/runs/deepseek-vs-luna-1/run-01)): Luna answered 1495, the key was 1563.
-- **Another waiting line** (DeepSeek against [Haiku](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed/runs/deepseek-vs-haiku-1/run-01)): Haiku answered 20966, the key was 20684.
+- **Card piles** (DeepSeek against [Luna](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed#game-deepseek-vs-luna)): Luna answered 1495, the key was 1563.
+- **Another waiting line** (DeepSeek against [Haiku](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed#game-deepseek-vs-haiku)): Haiku answered 20966, the key was 20684.
 
 ### Beaten at its own puzzle
 
 The rival got it right, the author's copy did not:
 
-- **DeepSeek cracked Luna's waiting line** after 56,078 output tokens. Luna's copy said 20203, the answer was **20091**.
-- **Kimi cracked Haiku's waiting line** after 42,732 tokens: **8718**, not 8691.
-- **DeepSeek cracked Luna's robot grid**: **1458**, where Luna's copy said 1913.
+- [**DeepSeek cracked Luna's waiting line**](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed#game-deepseek-vs-luna) after 56,078 output tokens. Luna's copy said 20203, the answer was **20091**.
+- [**Kimi cracked Haiku's waiting line**](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed#game-haiku-vs-kimi) after 42,732 tokens: **8718**, not 8691.
+- [**DeepSeek cracked Luna's robot grid**](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed#game-deepseek-vs-luna): **1458**, where Luna's copy said 1913.
 
 ### Which puzzles separated the players?
 
