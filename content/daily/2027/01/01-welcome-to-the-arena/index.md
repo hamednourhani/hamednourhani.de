@@ -7,7 +7,7 @@ tags: ["ai-agents", "architecture", "experiment", "testing"]
 
 > **This is not a benchmark and not a ranking of models.** It is a game I built to challenge the design of [`agenttrial`](https://github.com/hamednourhani/agenttrial), and to have fun. Each pair of models played **one** match of six puzzles. Read the scores as the story of those ten matches, nothing more.
 
-I asked five small models to invent puzzles that would trap each other. The trap caught its own author almost as often: 25 puzzles beat the rival, and 21 times the rival solved a puzzle that its author's own copy could not.
+I asked five cheap models to invent puzzles that would trap each other. The trap caught its own author almost as often: 25 puzzles beat the rival, and 21 times the rival solved a puzzle that its author's own copy could not.
 
 ## One More Challenge for the Promise
 
@@ -85,7 +85,7 @@ Three changes broke the deadlock: **the program became the answer key**, **a fre
 
 ## The Results
 
-Five small models, every pair once: **ten matches, 120 puzzles**. The players were DeepSeek (`deepseek-flash`), Haiku (`claude-haiku-5.5`), Kimi (`kimi-k3.2-flash`), MiniMax (`minimax-m3.1-flash`) and Luna (`gpt-6-luna`).
+Five cheap models, every pair once: **ten matches, 120 puzzles**. The players were DeepSeek (`deepseek-flash`), Haiku (`claude-haiku-5.5`), Kimi (`kimi-k3.2-flash`), MiniMax (`minimax-m3.1-flash`) and Luna (`gpt-6-luna`).
 
 ![Group standings: DeepSeek 12 table points, Haiku 9, Kimi 6, MiniMax 3, Luna 0](standings.jpg)
 
