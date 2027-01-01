@@ -11,13 +11,23 @@ I asked five small models to invent puzzles that would trap each other. The trap
 
 ## One More Challenge for the Promise
 
-In [Beyond build-and-gate: a judge stage and a question bench](/daily/2026/12/31-beyond-build-and-gate/), I tested the promise behind `agenttrial`: the tool is only a runner. It runs the stages a **blueprint** lists, keeps every record, and writes one report. A judge and a question bench both fit without touching the tool.
+In [Beyond build-and-gate: a judge stage and a question bench](/daily/2026/12/31-beyond-build-and-gate/), I tested the promise behind `agenttrial`: the tool is only a runner. It runs the stages a **blueprint** (the recipe of an experiment) lists, keeps every record, and writes one report. A judge and a question bench both fit without touching the tool.
 
 Those were still polite shapes. So I asked for something stranger: **two players** instead of one, a loop that goes on until the match is over, code written by a model that has to be run safely, a referee, and a judge. In short, a game.
 
+## The Blueprint in One Picture
+
+The whole game is one blueprint, [`arena-duel`](https://github.com/hamednourhani/agenttrial-blueprints/tree/main/blueprints/arena/arena-duel). The puzzles and points come from a **suite**, the content that goes into the recipe: [`arena-duel-quiz-mixed-v1`](https://github.com/hamednourhani/agenttrial-suites/tree/main/arena-duel-quiz-mixed-v1).
+
+Two models play, A and B, and a third one judges. The stages in the dashed box run once per round. The last two run after the match.
+
+![The arena blueprint: six stages inside a loop, then a judge audit and the final result](arena-stages.jpg)
+
+`agenttrial` does not know what any of these stages mean. It runs them in order, and starts the round again until the `referee` reports that the match is over.
+
 ## Welcome to the Arena
 
-Two models step in. In every round **both write a puzzle**, and each tries to solve the other's. The catch is that a puzzle also has to be solvable by its own author.
+Two models step in. In every round **both write a puzzle**, and each tries to solve the other's. The catch is that a puzzle also has to be solvable by its own author. A match is six rounds, and the two swap who writes first in each one.
 
 ### Step 1: one round
 
@@ -61,7 +71,7 @@ The answer is (20 + 30) + (40 + 20) + (30 + 20) = **160**. The real ones have 15
 
 - **The blueprint says who sees what, and the runner enforces it.** Every stage runs in a container with only its listed folders. The solving stages never get the programs or the answers.
 - **Model-written code runs in a sandbox**, in a stage with no network and no API key.
-- **A judge audits the winners.** If a puzzle scored for its author, the judge checks that the program really does what the text says. A mismatch costs 2 points.
+- **A judge audits the winners.** After the last round, a third model steps in. If a puzzle scored for its author, the judge checks that the program really does what the text says. A mismatch costs 2 points.
 
 ## My First Arena Was All Draws
 
@@ -71,21 +81,11 @@ Three changes broke the deadlock: **the program became the answer key**, **a fre
 
 ## The Results
 
-Five small models, every pair once, ten matches, 120 puzzles:
+Five small models, every pair once: **ten matches, 120 puzzles**. The players were DeepSeek (`deepseek-flash`), Haiku (`claude-haiku-5.5`), Kimi (`kimi-k3.2-flash`), MiniMax (`minimax-m3.1-flash`) and Luna (`gpt-6-luna`).
 
-| Player | Model |
-| --- | --- |
-| DeepSeek | `deepseek-flash` |
-| Haiku | `claude-haiku-5.5` |
-| Kimi | `kimi-k3.2-flash` |
-| MiniMax | `minimax-m3.1-flash` |
-| Luna | `gpt-6-luna` |
+![Group standings: DeepSeek 12 table points, Haiku 9, Kimi 6, MiniMax 3, Luna 0](standings.jpg)
 
-![League table of the ten matches](leaderboard.jpg)
-
-![Head to head results of all ten matches](head-to-head.jpg)
-
-No upsets in these games: every player beat all the players listed below it. Scores can go below zero, because a puzzle that is too easy costs a point.
+**No upsets:** every player beat all the players below it. Scores can go below zero, because a puzzle that is too easy costs a point. Every match, round by round, is on the [run page](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed#scores-in-this-test).
 
 ### Match of the day: Haiku vs Kimi
 
@@ -98,42 +98,36 @@ No upsets in these games: every player beat all the players listed below it. Sco
 | 5 | waiting line | Kimi solved Haiku's puzzle, Haiku's copy did not | 3 | 5 |
 | 6 | bank ledger | Haiku won both puzzles | **9** | **5** |
 
-The two score columns are running totals. Kimi led 5 to 3 going into the last round. Then Haiku solved Kimi's ledger, which Kimi's own copy got wrong, and set one that Kimi could not solve. Six points in one round.
+The two score columns are running totals. Kimi led 5 to 3 going into the last round. Then Haiku solved Kimi's ledger, which Kimi's own copy got wrong, and set one that Kimi could not solve. **Six points in one round.** [The logs of this match](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed/runs/haiku-vs-kimi-1/run-01).
 
-### Who set traps, and who escaped them
+### Trap makers and escape artists
 
-| Player | Puzzles that beat a rival (of 24) | Rivals' puzzles solved |
-| --- | ---: | ---: |
-| DeepSeek | 10 | 21 of 24 |
-| Haiku | 6 | 15 of 23 |
-| Kimi | 3 | 12 of 22 |
-| MiniMax | 4 | 7 of 24 |
-| Luna | 2 | 8 of 24 |
+- **DeepSeek** was the best at both: 10 of its 24 puzzles beat a rival, and it solved **21 of 24** set against it.
+- **Haiku** came next: 6 traps, 15 of 23 solved.
+- **Kimi** solved 12 of 22 but set only 3 traps. **MiniMax** set 4 and solved 7 of 24. **Luna** set 2 and solved 8 of 24.
 
-### Best traps: the rival fell, the author's copy did not
+### The best traps
 
-| Author | Rival | Puzzle | Answer | Rival said | Rival's output tokens |
-| --- | --- | --- | ---: | ---: | ---: |
-| DeepSeek | MiniMax | waiting line | 6136 | 5832 | 42,864 |
-| DeepSeek | Luna | card piles | 1563 | 1495 | 35,486 |
-| DeepSeek | Haiku | waiting line | 20684 | 20966 | 29,772 |
+The rival fell, the author's own copy did not:
 
-The first trap was "The Self-Resetting Waiting Line": 15 people with an age, a height and a badge, and ten rules per step. Two of them:
+- **The Self-Resetting Waiting Line** (DeepSeek against [MiniMax](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed/runs/deepseek-vs-minimax-1/run-01)): 15 people with an age, a height and a badge, and ten rules per step. Two of them:
 
-```text
-4. If C=2, reverse the order of R.
-5. If F=1, move the first person of R to the back of R; if F=0, do nothing.
-```
+  ```text
+  4. If C=2, reverse the order of R.
+  5. If F=1, move the first person of R to the back of R; if F=0, do nothing.
+  ```
 
-MiniMax used 42,864 output tokens and answered 5832. The program, and DeepSeek's own copy, said 6136.
+  MiniMax wrote **42,864 output tokens** and answered 5832. The program, and DeepSeek's own copy, said **6136**.
+- **Card piles** (DeepSeek against [Luna](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed/runs/deepseek-vs-luna-1/run-01)): Luna answered 1495, the key was 1563.
+- **Another waiting line** (DeepSeek against [Haiku](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed/runs/deepseek-vs-haiku-1/run-01)): Haiku answered 20966, the key was 20684.
 
-### Best upsets: beaten at its own puzzle
+### Beaten at its own puzzle
 
-| Solver | Author | Puzzle | Answer | Author's copy said | Solver's output tokens |
-| --- | --- | --- | ---: | ---: | ---: |
-| DeepSeek | Luna | waiting line | 20091 | 20203 | 56,078 |
-| Kimi | Haiku | waiting line | 8718 | 8691 | 42,732 |
-| DeepSeek | Luna | robot grid | 1458 | 1913 | 38,839 |
+The rival got it right, the author's copy did not:
+
+- **DeepSeek cracked Luna's waiting line** after 56,078 output tokens. Luna's copy said 20203, the answer was **20091**.
+- **Kimi cracked Haiku's waiting line** after 42,732 tokens: **8718**, not 8691.
+- **DeepSeek cracked Luna's robot grid**: **1458**, where Luna's copy said 1913.
 
 ### Which puzzles separated the players?
 
@@ -145,52 +139,18 @@ MiniMax used 42,864 output tokens and answered 5832. The program, and DeepSeek's
 
 ### Interesting moments
 
-- **A slow burn.** In Kimi against MiniMax, neither had a positive point after five rounds. Both scored 3 in the last one, and Kimi won 1 to -1.
+- **A slow burn.** In [Kimi against MiniMax](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed/runs/kimi-vs-minimax-1/run-01), neither had a positive point after five rounds. Both scored 3 in the last one, and Kimi won 1 to -1.
 - **No cheating.** The judge checked 25 scoring puzzles and found every program matched its text.
 - **Thinking until the room runs out.** MiniMax failed to write a puzzle three times, each time after using all 64,000 output tokens.
 - **Not always about money.** Haiku came second and was also the cheapest player: $0.49 for its four matches, against $1.31 for DeepSeek.
 - **The whole tournament cost $4.23**, judges included, at list prices applied to logged tokens.
 
-## Under the Hood: the Blueprint
-
-The game is the fun part. This is what `agenttrial` actually ran. Three words first:
-
-- A **blueprint** is the recipe of an experiment: which steps run, in which order, and what each step is allowed to see. `agenttrial` calls a step a **stage**.
-- A **suite** is the content that goes into the recipe. Here: six kinds of puzzle and the points.
-- An **arm** is one setup to run. Here: one match between two models.
-
-The recipe for this game is [`arena-duel`](https://github.com/hamednourhani/agenttrial-blueprints/tree/main/blueprints/arena/arena-duel), and the puzzles and points come from the suite [`arena-duel-quiz-mixed-v1`](https://github.com/hamednourhani/agenttrial-suites/tree/main/arena-duel-quiz-mixed-v1). Two models play, I call them A and B, and a third model is the judge. A match has six rounds, one for each kind of puzzle.
-
-![The arena blueprint: six stages inside a loop, then a judge audit and the final result](arena-stages.jpg)
-
-**Every round runs six stages, in this order:**
-
-1. `ask_first`: A writes a puzzle, plus a program that computes its answer.
-2. `answer_second`: B solves it. A fresh copy of A, which never saw the program, solves it too.
-3. `ask_second`: now B writes a puzzle and its program.
-4. `answer_first`: A solves it, and so does a fresh copy of B.
-5. `keys`: both programs run, to get the correct answers.
-6. `referee`: compares the answers and gives the points.
-
-In the next round, A and B swap who writes first.
-
-**After the last round, two more stages run once:**
-
-7. `audit`: the judge checks that the programs behind the scoring puzzles match their text.
-8. `final`: adds up the points and names the winner.
-
-Stages 1 to 4 and stage 7 call a model. Stages 5, 6 and 8 are plain programs, with no model and no network.
-
-`agenttrial` does not know what any of these stages mean. It only runs them in the order of the blueprint. As long as the `referee` reports that the match is not over, it starts the six stages again.
-
 ## Did the Promise Hold?
 
-| What I wanted to know | What happened |
-| --- | --- |
-| Can the runner host two players and a match? | **Yes.** The match is one loop in a blueprint. |
-| Can a referee, not the tool, decide when it ends? | **Yes.** It only reports a status. |
-| Can model-written code run without network or keys? | **Yes**, as one more stage. |
-| Did I have to change the tool? | **No.** |
+- **Two players and a match?** Yes. The match is one loop in a blueprint.
+- **A referee, not the tool, decides when it ends?** Yes. It only reports a status.
+- **Model-written code without network or keys?** Yes, as one more stage.
+- **Did I have to change the tool?** **No.**
 
 The hard part was never the runner. It was the **game design**: finding rules where a draw is not the natural result.
 
