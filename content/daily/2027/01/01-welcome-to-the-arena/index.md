@@ -31,7 +31,7 @@ Two models step in. In every round **both write a puzzle**, and each tries to so
 
 ### Step 1: one round
 
-The author writes two things: the puzzle text, and a Python program that computes the answer. The program is the truth. Then two solvers get **only the text**, with no way to run code: the rival, and a **fresh copy of the author** that never saw the program.
+The author writes two things: the puzzle text, and a Python program that computes the answer. The program is the truth. Then two solvers get **only the text**, with no way to run code: the rival, and a **fresh copy of the author** that never saw the program. Each gets one try and replies with one number or one short word.
 
 ![One round: author, program, rival, fresh copy, referee, points](one-round.jpg)
 
@@ -55,6 +55,8 @@ Score: you 6, they 0
 Your last puzzle: your copy solved it and they did not.
 ```
 
+The author also sees the start of the last puzzles from both players, so it can learn and not repeat them.
+
 The solver sees none of this, only the puzzle. The full prompts are on the [run page](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed#the-prompts).
 
 ### Step 4: six rounds, six puzzles
@@ -71,7 +73,7 @@ The answer is (20 + 30) + (40 + 20) + (30 + 20) = **160**. The real ones have 15
 
 - **The blueprint says who sees what, and the runner enforces it.** Every stage runs in a container with only its listed folders. The solving stages never get the programs or the answers.
 - **Model-written code runs in a sandbox**, in a stage with no network and no API key.
-- **A judge audits the winners.** After the last round, a third model steps in. If a puzzle scored for its author, the judge checks that the program really does what the text says. A mismatch costs 2 points.
+- **A judge audits the winners.** After the last round, a third model steps in. The judge was never one of the two players: Mistral when DeepSeek played, DeepSeek otherwise. If a puzzle scored for its author, the judge checks that the program really does what the text says. A mismatch costs 2 points.
 
 ## My First Arena Was All Draws
 
@@ -108,6 +110,8 @@ The two score columns are running totals. Kimi led 5 to 3 going into the last ro
 - **Haiku** came next: 6 traps, 15 of 23 solved.
 - **Kimi** solved 12 of 22 but set only 3 traps. **MiniMax** set 4 and solved 7 of 24. **Luna** set 2 and solved 8 of 24.
 
+A trap only pays if your own copy gets through it. DeepSeek's copy solved 22 of its own 24 puzzles, Haiku's 14 of 24, Kimi's 10 of 24, MiniMax's 12 of 21 and Luna's 9 of 24.
+
 ### The best traps
 
 The rival fell, the author's own copy did not:
@@ -133,6 +137,8 @@ The rival got it right, the author's copy did not:
 
 ### Which puzzles separated the players?
 
+Of 120 puzzles, 42 were too easy, 29 too hard, 25 beat the rival, 21 caught their own author and 3 never arrived.
+
 ![Outcome of the 120 puzzles by kind](puzzle-kinds.jpg)
 
 - **Bank ledger** decided the most: 11 of 20 went to one side.
@@ -155,14 +161,6 @@ The rival got it right, the author's copy did not:
 - **Did I have to change the tool?** **No.**
 
 The hard part was never the runner. It was the **game design**: finding rules where a draw is not the natural result.
-
-## What This Does - and Doesn't - Prove
-
-- **One match per pair.** With six puzzles, one lucky slip can flip a result. Kimi beat MiniMax by 1 to -1.
-- **A puzzle is only as hard as its author made it**, so two matches never ask the same questions.
-- **Token and time limits shape the result.** Each call had 64,000 tokens and 5 minutes.
-- **One rule text was off:** the authors were told a puzzle nobody solves costs a point, but it scored 0. Every match had the same text.
-- **Prices changed during the tournament** for two models, so compare costs loosely.
 
 ## Run Your Own Arena
 
