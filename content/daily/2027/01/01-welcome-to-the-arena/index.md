@@ -87,6 +87,8 @@ Five small models, every pair once: **ten matches, 120 puzzles**. The players we
 
 **No upsets:** every player beat all the players below it. Scores can go below zero, because a puzzle that is too easy costs a point. Every match, round by round, is on the [run page](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed#scores-in-this-test).
 
+![All ten matches with their scores, and who was ahead after each round](match-results.jpg)
+
 ### Match of the day: Haiku vs Kimi
 
 | Round | Puzzle | What happened | Haiku | Kimi |
