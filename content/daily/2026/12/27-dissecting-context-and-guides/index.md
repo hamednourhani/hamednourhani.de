@@ -2,7 +2,7 @@
 title: "Testing codebase decay in Python: taking the AI guide apart"
 date: 2026-12-27T11:30:00+01:00
 draft: false
-tags: ["ai-agents", "architecture", "experiment", "metrics"]
+tags: ["ai-agents", "architecture", "experiment", "metrics", "agenttrial"]
 ---
 
 ## Where We Left Off

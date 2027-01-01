@@ -2,7 +2,7 @@
 title: "Welcome to the Arena: can agenttrial host a game?"
 date: 2027-01-01T08:00:00+01:00
 draft: false
-tags: ["ai-agents", "architecture", "experiment", "testing"]
+tags: ["ai-agents", "architecture", "experiment", "testing", "agenttrial"]
 ---
 
 > **This is not a benchmark and not a ranking of models.** It is a game I built to challenge the design of [`agenttrial`](https://github.com/hamednourhani/agenttrial), and to have fun. Each pair of models played **one** match of six puzzles. Read the scores as the story of those ten matches, nothing more.

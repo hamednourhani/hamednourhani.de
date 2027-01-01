@@ -2,7 +2,7 @@
 title: "Rebuilding the Testbed, again: a small runner, any workflow"
 date: 2026-12-30T09:00:00+01:00
 draft: false
-tags: ["ai-agents", "architecture", "experiment", "testing"]
+tags: ["ai-agents", "architecture", "experiment", "testing", "agenttrial"]
 ---
 
 ## Where We Left Off

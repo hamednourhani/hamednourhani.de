@@ -2,7 +2,7 @@
 title: "Rebuilding the Testbed: agenttrial"
 date: 2026-12-25T00:30:00+01:00
 draft: false
-tags: ["ai-agents", "architecture", "experiment", "testing"]
+tags: ["ai-agents", "architecture", "experiment", "testing", "agenttrial"]
 ---
 
 ## Outgrowing the First Prototype

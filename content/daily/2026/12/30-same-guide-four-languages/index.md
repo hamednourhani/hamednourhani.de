@@ -2,7 +2,7 @@
 title: "Testing codebase decay: the same guide in Go, TypeScript and Java"
 date: 2026-12-30T12:00:00+01:00
 draft: false
-tags: ["ai-agents", "architecture", "experiment", "metrics"]
+tags: ["ai-agents", "architecture", "experiment", "metrics", "agenttrial"]
 ---
 
 ## Where We Left Off

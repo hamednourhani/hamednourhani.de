@@ -2,7 +2,7 @@
 title: "Beyond build-and-gate: a judge stage and a question bench"
 date: 2026-12-31T17:37:00+01:00
 draft: false
-tags: ["ai-agents", "architecture", "experiment", "testing"]
+tags: ["ai-agents", "architecture", "experiment", "testing", "agenttrial"]
 ---
 
 ## Does the Design Keep Its Promise?

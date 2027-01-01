@@ -2,7 +2,7 @@
 title: "Testing codebase decay in Python: does a bigger model change the answer?"
 date: 2026-12-27T18:00:00+01:00
 draft: false
-tags: ["ai-agents", "architecture", "experiment", "metrics"]
+tags: ["ai-agents", "architecture", "experiment", "metrics", "agenttrial"]
 ---
 
 ## Where We Left Off
