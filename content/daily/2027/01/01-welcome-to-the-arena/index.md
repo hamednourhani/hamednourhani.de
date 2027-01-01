@@ -65,7 +65,7 @@ The solver sees none of this, only the puzzle. The full prompts are on the [run 
 
 ![Six puzzles: string rewriting, tiny computer, robot grid, card piles, waiting line, bank ledger](six-puzzles.jpg)
 
-A tiny made-up example of the waiting line, cut to 3 steps:
+The run page [explains all six](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed#the-six-puzzles). A tiny made-up example of the waiting line, cut to 3 steps:
 
 > The line, front first, is Ann (30), Bo (20), Cy (40). Each step the front person goes to the back; from step 3 they go to second place instead. Add up the ages at the front and the back after each step.
 
@@ -112,13 +112,13 @@ The two score columns are running totals. Kimi led 5 to 3 going into the last ro
 - **Haiku** came next: 6 traps, 15 of 23 solved.
 - **Kimi** solved 12 of 22 but set only 3 traps. **MiniMax** set 4 and solved 7 of 24. **Luna** set 2 and solved 8 of 24.
 
-A trap only pays if your own copy gets through it. DeepSeek's copy solved 22 of its own 24 puzzles, Haiku's 14 of 24, Kimi's 10 of 24, MiniMax's 12 of 21 and Luna's 9 of 24.
+A trap only pays if your own copy gets through it. DeepSeek's copy solved 22 of its own 24 puzzles, Haiku's 14 of 24, Kimi's 10 of 24, MiniMax's 12 of 21 and Luna's 9 of 24. The [full scores table](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed#scores-in-this-test) has them side by side.
 
 ### The best traps
 
 The rival fell, the author's own copy did not:
 
-- **The Self-Resetting Waiting Line** (DeepSeek against [MiniMax](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed#game-deepseek-vs-minimax)): 15 people with an age, a height and a badge, and ten rules per step. Two of them:
+- **The Self-Resetting Waiting Line** ([DeepSeek against MiniMax](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed#game-deepseek-vs-minimax)): 15 people with an age, a height and a badge, and ten rules per step. Two of them:
 
   ```text
   4. If C=2, reverse the order of R.
@@ -126,8 +126,8 @@ The rival fell, the author's own copy did not:
   ```
 
   MiniMax wrote **42,864 output tokens** and answered 5832. The program, and DeepSeek's own copy, said **6136**.
-- **Card piles** (DeepSeek against [Luna](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed#game-deepseek-vs-luna)): Luna answered 1495, the key was 1563.
-- **Another waiting line** (DeepSeek against [Haiku](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed#game-deepseek-vs-haiku)): Haiku answered 20966, the key was 20684.
+- **Card piles** ([DeepSeek against Luna](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed#game-deepseek-vs-luna)): Luna answered 1495, the key was 1563.
+- **Another waiting line** ([DeepSeek against Haiku](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed#game-deepseek-vs-haiku)): Haiku answered 20966, the key was 20684.
 
 ### Beaten at its own puzzle
 
@@ -139,7 +139,7 @@ The rival got it right, the author's copy did not:
 
 ### Which puzzles separated the players?
 
-Of 120 puzzles, 42 were too easy, 29 too hard, 25 beat the rival, 21 caught their own author and 3 never arrived.
+Of 120 puzzles, 42 were too easy, 29 too hard, 25 beat the rival, 21 caught their own author and 3 never arrived ([by kind of puzzle](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed#by-kind-of-puzzle)).
 
 ![Outcome of the 120 puzzles by kind](puzzle-kinds.jpg)
 
@@ -149,9 +149,9 @@ Of 120 puzzles, 42 were too easy, 29 too hard, 25 beat the rival, 21 caught thei
 
 ### Interesting moments
 
-- **A slow burn.** In [Kimi against MiniMax](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed/runs/kimi-vs-minimax-1/run-01), neither had a positive point after five rounds. Both scored 3 in the last one, and Kimi won 1 to -1.
-- **No cheating.** The judge checked 25 scoring puzzles and found every program matched its text.
-- **Thinking until the room runs out.** MiniMax failed to write a puzzle three times, each time after using all 64,000 output tokens.
+- **A slow burn.** In [Kimi against MiniMax](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed#game-kimi-vs-minimax), neither had a positive point after five rounds. Both scored 3 in the last one, and Kimi won 1 to -1.
+- **No cheating.** The judge [checked 25 scoring puzzles](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed#cheating) and found every program matched its text.
+- **Thinking until the room runs out.** MiniMax [failed to write a puzzle three times](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed#puzzles-that-failed), each time after using all 64,000 output tokens.
 - **Not always about money.** Haiku came second and was also the cheapest player: $0.49 for its four matches, against $1.31 for DeepSeek.
 - **The whole tournament cost $4.23**, judges included, at list prices applied to logged tokens.
 
@@ -181,7 +181,7 @@ Then put your own two models in the ring with the [suite's instructions](https:/
 
 - **Blueprint:** [`arena-duel`](https://github.com/hamednourhani/agenttrial-blueprints/tree/main/blueprints/arena/arena-duel)
 - **Suite:** [`arena-duel-quiz-mixed-v1`](https://github.com/hamednourhani/agenttrial-suites/tree/main/arena-duel-quiz-mixed-v1)
-- **Runs:** [`exp22-arena-duel-mixed`](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed), with every game round by round
+- **Runs:** [`exp22-arena-duel-mixed`](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed), with every game round by round. The real puzzles, programs and answers are packed in git bundles; [here is how to open one](https://github.com/hamednourhani/agenttrial-runs/tree/main/experiments/exp22-arena-duel-mixed#read-the-questions-and-answers)
 - **Runner:** [agenttrial](https://github.com/hamednourhani/agenttrial)
 
 Who would you send into the arena? A new puzzle, a different rule or another pair of models: tell me in the comments.
