@@ -15,20 +15,35 @@ Those were still polite shapes. So I asked for something stranger: **two players
 
 ## The Blueprint in One Minute
 
-A **blueprint** is the recipe of an experiment: which steps run, in which order, and what each step is allowed to see. `agenttrial` calls a step a **stage**. The **suite** brings the content, here the puzzles and the points. An **arm** is one setup to run, here one match between two models.
+Three words first:
 
-| The recipe | [`arena-duel`](https://github.com/hamednourhani/agenttrial-blueprints/tree/main/blueprints/arena/arena-duel) |
-| --- | --- |
-| **Who takes part** | two models that play, and a third one that judges |
-| **What they play** | six kinds of puzzle and a point system, both from the suite |
-| **One round, six times over** | 6 stages: A writes, B solves, B writes, A solves, the programs run, the referee scores |
-| **After the last round** | 2 stages: the judge checks, then the winner is named |
-| **Stages that call a model** | 5: both writing, both solving and the judging |
-| **Plain programs, no model, no network** | 3: running the puzzle programs (`keys`), the `referee` and the `final` count |
+- A **blueprint** is the recipe of an experiment: which steps run, in which order, and what each step is allowed to see. `agenttrial` calls a step a **stage**.
+- A **suite** is the content that goes into the recipe. Here: six kinds of puzzle and the points.
+- An **arm** is one setup to run. Here: one match between two models.
+
+The recipe for this game is [`arena-duel`](https://github.com/hamednourhani/agenttrial-blueprints/tree/main/blueprints/arena/arena-duel), and the puzzles and points come from the suite [`arena-duel-quiz-mixed-v1`](https://github.com/hamednourhani/agenttrial-suites/tree/main/arena-duel-quiz-mixed-v1). Two models play, I call them A and B, and a third model is the judge. A match has six rounds, one for each kind of puzzle.
 
 ![The arena blueprint: six stages inside a loop, then a judge audit and the final result](arena-stages.jpg)
 
-The tool knows none of these stage names. It runs them in order, and when the `referee` says "not over yet" (a failed status), it goes around the loop again.
+**Every round runs six stages, in this order:**
+
+1. `ask_first`: A writes a puzzle, plus a program that computes its answer.
+2. `answer_second`: B solves it. A fresh copy of A, which never saw the program, solves it too.
+3. `ask_second`: now B writes a puzzle and its program.
+4. `answer_first`: A solves it, and so does a fresh copy of B.
+5. `keys`: both programs run, to get the correct answers.
+6. `referee`: compares the answers and gives the points.
+
+In the next round, A and B swap who writes first.
+
+**After the last round, two more stages run once:**
+
+7. `audit`: the judge checks that the programs behind the scoring puzzles match their text.
+8. `final`: adds up the points and names the winner.
+
+Stages 1 to 4 and stage 7 call a model. Stages 5, 6 and 8 are plain programs, with no model and no network.
+
+`agenttrial` does not know what any of these stages mean. It only runs them in the order of the blueprint. As long as the `referee` reports that the match is not over, it starts the six stages again.
 
 ## Welcome to the Arena
 
