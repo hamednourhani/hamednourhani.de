@@ -48,6 +48,9 @@ params:
       url: "https://github.com/hamednourhani"
     - name: "linkedin"
       url: "https://www.linkedin.com/in/hamed-nourhani-a5011956/"
+    - name: "rss"
+      title: "RSS"
+      url: "/index.xml"
     - name: "email"
       url: "mailto:itstarir@gmail.com"
 
