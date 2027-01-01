@@ -1,0 +1,20 @@
+/* Projects dropdown. The theme's menu scrolls sideways, which would clip it, so let it wrap. */
+.menu { overflow: visible; flex-wrap: wrap; row-gap: 4px; }
+.has-sub { position: relative; }
+.has-sub > button { font-size: 16px; color: var(--primary); cursor: pointer; }
+.has-sub .sub {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 150px;
+    padding: 6px 0;
+    background: var(--theme);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    z-index: 10;
+}
+.has-sub:hover .sub, .has-sub:focus-within .sub { display: block; }
+.has-sub .sub li { display: block; margin: 0; }
+.has-sub .sub a { display: block; padding: 0 16px; line-height: 36px; }
+.has-sub .sub a:hover { text-decoration: underline; }
