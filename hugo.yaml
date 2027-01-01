@@ -72,10 +72,19 @@ menu:
       name: "Search"
       url: "/search/"
       weight: 40
+    - identifier: "projects"
+      name: "Projects"
+      weight: 45
     - identifier: "agenttrial"
+      parent: "projects"
       name: "agenttrial"
       url: "https://agenttrial.hamednourhani.de/"
-      weight: 45
+      weight: 1
+    - identifier: "percuss"
+      parent: "projects"
+      name: "percuss"
+      url: "https://percuss.hamednourhani.de/"
+      weight: 2
     - identifier: "cv"
       name: "CV"
       url: "/cv/"
