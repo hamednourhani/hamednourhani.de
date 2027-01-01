@@ -15,14 +15,16 @@ Those were still polite shapes. So I asked for something stranger: **two players
 
 ## The Blueprint in One Minute
 
-| | |
+A **blueprint** is the recipe of an experiment: which steps run, in which order, and what each step is allowed to see. `agenttrial` calls a step a **stage**. The **suite** brings the content, here the puzzles and the points. An **arm** is one setup to run, here one match between two models.
+
+| The recipe | [`arena-duel`](https://github.com/hamednourhani/agenttrial-blueprints/tree/main/blueprints/arena/arena-duel) |
 | --- | --- |
-| **Blueprint** | [`arena-duel`](https://github.com/hamednourhani/agenttrial-blueprints/tree/main/blueprints/arena/arena-duel) |
-| **Players** | two models, plus a third one as judge (set per arm) |
-| **Topics and rules** | come from the suite: puzzle templates, points, limits |
-| **Stages** | 6 inside a loop, then 2 once |
-| **Models are called in** | 5 stages: the two asks, the two answers, the audit |
-| **No model, no network** | `keys`, `referee`, `final` |
+| **Who takes part** | two models that play, and a third one that judges |
+| **What they play** | six kinds of puzzle and a point system, both from the suite |
+| **One round, six times over** | 6 stages: A writes, B solves, B writes, A solves, the programs run, the referee scores |
+| **After the last round** | 2 stages: the judge checks, then the winner is named |
+| **Stages that call a model** | 5: both writing, both solving and the judging |
+| **Plain programs, no model, no network** | 3: running the puzzle programs (`keys`), the `referee` and the `final` count |
 
 ![The arena blueprint: six stages inside a loop, then a judge audit and the final result](arena-stages.jpg)
 
