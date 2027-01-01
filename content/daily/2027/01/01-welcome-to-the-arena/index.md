@@ -39,6 +39,8 @@ The fresh copy is the key idea. Without it, the best strategy would be a puzzle 
 
 ### Step 2: the score
 
+Every puzzle has two solvers, the rival and the author's fresh copy, and the points depend on who gets it right. The author scores **+3** only when its copy solves the puzzle and the rival does not. If it is the other way round, the rival takes the **+3**. A puzzle both solve is too easy and costs the author a point, and one neither solves scores nothing.
+
 ![The scoring grid: too easy, winning puzzle, beaten at its own puzzle, too hard](scoring.jpg)
 
 ### Step 3: what the players are told
