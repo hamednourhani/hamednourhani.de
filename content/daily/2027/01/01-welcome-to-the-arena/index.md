@@ -9,7 +9,7 @@ tags: ["ai-agents", "architecture", "experiment", "testing"]
 
 ## One More Challenge for the Promise
 
-In [Same tool, two new blueprint shapes](/daily/2026/12/31-same-tool-two-new-blueprint-shapes/), I tested the promise behind `agenttrial`: the tool is only a runner. It runs the stages a **blueprint** lists, keeps every record, and writes one report. A judge and a question bench both fit without touching the tool.
+In [Beyond build-and-gate: a judge stage and a question bench](/daily/2026/12/31-beyond-build-and-gate/), I tested the promise behind `agenttrial`: the tool is only a runner. It runs the stages a **blueprint** lists, keeps every record, and writes one report. A judge and a question bench both fit without touching the tool.
 
 Those were still polite shapes. So I asked for something stranger: **two players** instead of one, a loop that goes on until the match is over, code written by a model that has to be run safely, a referee, and a judge. In short, a game.
 
