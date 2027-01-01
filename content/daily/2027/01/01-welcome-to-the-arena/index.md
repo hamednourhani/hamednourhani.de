@@ -5,7 +5,7 @@ draft: false
 tags: ["ai-agents", "architecture", "experiment", "testing"]
 ---
 
-> **This is not a benchmark and not a ranking of models.** It is a game I built to challenge the design of `agenttrial`, and to have fun. Each pair of models played **one** match of six puzzles. Read the scores as the story of those ten matches, nothing more.
+> **This is not a benchmark and not a ranking of models.** It is a game I built to challenge the design of [`agenttrial`](https://github.com/hamednourhani/agenttrial), and to have fun. Each pair of models played **one** match of six puzzles. Read the scores as the story of those ten matches, nothing more.
 
 ## One More Challenge for the Promise
 
