@@ -72,6 +72,10 @@ menu:
       name: "Search"
       url: "/search/"
       weight: 40
+    - identifier: "agenttrial"
+      name: "agenttrial"
+      url: "https://agenttrial.hamednourhani.de/"
+      weight: 45
     - identifier: "cv"
       name: "CV"
       url: "/cv/"
