@@ -63,7 +63,8 @@ Staff Software Engineer with 10+ years of experience building and operating high
 
 ## Open Source
 
-- **[agenttrial](https://agenttrial.hamednourhani.de/)** (creator, 2026): an MIT-licensed [experiment runner](https://github.com/hamednourhani/agenttrial) for AI workflows, [published on PyPI](https://pypi.org/project/agenttrial/). It freezes tasks and hidden checks, runs every setup under the same conditions and records what happened, so a change of model, guide or language can be compared with evidence.
+- **[agenttrial](https://agenttrial.hamednourhani.de/)** (creator, 2026): an [experiment runner](https://github.com/hamednourhani/agenttrial) for AI workflows that shows whether a change actually helped: freeze the task, change one thing (context, model, language or player) and compare what really happened.
+- **[Percuss](https://percuss.hamednourhani.de/)** (creator, 2026): a [service behavior explorer](https://github.com/hamednourhani/percuss) that pushes a running service from the outside and reports what breaks, with steps to replay it.
 
 ---
 
